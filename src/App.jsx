@@ -10,13 +10,18 @@ import BottomToolbar from './BottomToolbar';
 import AddTaskDialog from './components/AddTaskDialog';
 import { useAria2 } from './hooks/useAria2';
 import './App.css';
-import stamp0239 from './assets/stamp0239.png'
+import stamp0239 from './assets/stamp0239.png';
+import appicon from './assets/favicon.svg';
 
 const drawerWidth = 240;
 
 const Stamp0239 = () => {
   return <img src={stamp0239} alt="miku:下次见" style={{ width: '10%', height: 'auto' }}/>;
 };
+
+const AppIcon = () => {
+  return <img src={appicon} ali="Material for Aria2" style={{ width: '2%', height: 'auto' }}/>;
+}
 
 const theme = createTheme({
   palette: {
@@ -89,6 +94,7 @@ export default function App() {
             >
               <MenuIcon />
             </IconButton>
+            <AppIcon />
             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
               Material for Aria2
             </Typography>
