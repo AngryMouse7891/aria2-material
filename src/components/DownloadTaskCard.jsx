@@ -74,25 +74,25 @@ export default function DownloadTaskCard({ task }) {
         return {
           icon: <InsertDriveFileIcon />,
           color: theme.palette.success.main,
-          label: 'Downloading',
+          label: '正在下载',
         };
       case 'paused':
         return {
           icon: <HourglassEmptyIcon />,
           color: theme.palette.warning.main,
-          label: 'Paused',
+          label: '已暂停',
         };
       case 'complete':
         return {
           icon: <CheckCircleIcon />,
           color: theme.palette.success.main,
-          label: 'Complete',
+          label: '已完成',
         };
       case 'error':
         return {
           icon: <ErrorIcon />,
           color: theme.palette.error.main,
-          label: 'Error',
+          label: '错误',
         };
       default:
         return {
@@ -117,8 +117,8 @@ export default function DownloadTaskCard({ task }) {
               {statusInfo.icon}
             </Box>
             <Box sx={{ minWidth: 0, flex: 1 }}>
-              <Typography variant="h6" noWrap title={task.filenames?.join(', ') || 'Unknown file'}>
-                {task.filenames?.[0] || 'Unknown file'}
+              <Typography variant="h6" noWrap title={task.filenames?.join(', ') || '未知文件'}>
+                {task.filenames?.[0] || '未知文件'}
               </Typography>
               <Chip
                 label={statusInfo.label}
@@ -133,7 +133,7 @@ export default function DownloadTaskCard({ task }) {
             </Box>
           </Box>
           
-          <Tooltip title="More actions">
+          <Tooltip title="更多操作">
             <IconButton size="small" onClick={handleMenuOpen}>
               <MoreVertIcon />
             </IconButton>
@@ -161,14 +161,14 @@ export default function DownloadTaskCard({ task }) {
         {/* Task details */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1, fontSize: '0.875rem' }}>
           <Box sx={{ display: 'flex', gap: 2 }}>
-            <Tooltip title="Completed / Total size">
+            <Tooltip title="已完成 / 总大小">
               <Typography color="text.secondary">
                 {task.completedFormatted} / {task.totalFormatted}
               </Typography>
             </Tooltip>
             
             {!isComplete && (
-              <Tooltip title="Download speed">
+              <Tooltip title="下载速率">
                 <Typography color="text.secondary">
                   {task.downloadSpeedFormatted}
                 </Typography>
@@ -178,7 +178,7 @@ export default function DownloadTaskCard({ task }) {
           
           <Box sx={{ display: 'flex', gap: 2 }}>
             {!isComplete && (
-              <Tooltip title="Time elapsed / remaining">
+              <Tooltip title="已用时间 / 剩余时间">
                 <Typography color="text.secondary">
                   {task.elapsedTime} / {task.remainingTime}
                 </Typography>
@@ -187,13 +187,13 @@ export default function DownloadTaskCard({ task }) {
             
             {isComplete && (
               <Typography color="success.main" sx={{ fontWeight: 500 }}>
-                ✓ Completed
+                ✓ 已完成
               </Typography>
             )}
             
             {isError && (
               <Typography color="error.main" sx={{ fontWeight: 500 }}>
-                ✗ {task.errorMessage || 'Download failed'}
+                ✗ {task.errorMessage || '下载失败'}
               </Typography>
             )}
           </Box>
@@ -203,7 +203,7 @@ export default function DownloadTaskCard({ task }) {
         {isActive && (
           <Box sx={{ mt: 1, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
             <Chip
-              label={`${task.connections} connections`}
+              label={`${task.connections}个连接`}
               size="small"
               variant="outlined"
               sx={{ fontSize: '0.75rem' }}
@@ -234,7 +234,7 @@ export default function DownloadTaskCard({ task }) {
               <ListItemIcon>
                 <PauseIcon fontSize="small" />
               </ListItemIcon>
-              <ListItemText>Pause</ListItemText>
+              <ListItemText>暂停</ListItemText>
             </MenuItem>
           )}
           
@@ -243,7 +243,7 @@ export default function DownloadTaskCard({ task }) {
               <ListItemIcon>
                 <PlayArrowIcon fontSize="small" />
               </ListItemIcon>
-              <ListItemText>Resume</ListItemText>
+              <ListItemText>继续</ListItemText>
             </MenuItem>
           )}
           
@@ -251,7 +251,7 @@ export default function DownloadTaskCard({ task }) {
             <ListItemIcon>
               <DeleteIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText>Remove</ListItemText>
+            <ListItemText>删除</ListItemText>
           </MenuItem>
         </Menu>
       </CardContent>

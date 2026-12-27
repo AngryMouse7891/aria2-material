@@ -1,7 +1,7 @@
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Download, Settings, Info, PlayArrow, Image, CloudOff, Sync } from '@mui/icons-material';
+import { Download, Settings, Info, CloudOff, Sync } from '@mui/icons-material';
 import { AppBar, Box, Toolbar, Typography, createTheme, ThemeProvider, List, ListItem, ListItemIcon, ListItemText, Divider, Avatar, Button, CircularProgress } from '@mui/material';
 import React, { useState, useEffect } from 'react';
 import DownloadTaskCard from './components/DownloadTaskCard';
@@ -10,8 +10,13 @@ import BottomToolbar from './BottomToolbar';
 import AddTaskDialog from './components/AddTaskDialog';
 import { useAria2 } from './hooks/useAria2';
 import './App.css';
+import stamp0239 from './assets/stamp0239.png'
 
 const drawerWidth = 240;
+
+const Stamp0239 = () => {
+  return <img src={stamp0239} alt="miku:下次见" style={{ width: '10%', height: 'auto' }}/>;
+};
 
 const theme = createTheme({
   palette: {
@@ -93,19 +98,19 @@ export default function App() {
               {connected ? (
                 <>
                   <Sync fontSize="small" />
-                  <Typography variant="caption">Connected</Typography>
+                  <Typography variant="caption">已连接</Typography>
                 </>
               ) : (
                 <>
                   <CloudOff fontSize="small" />
-                  <Typography variant="caption">Disconnected</Typography>
+                  <Typography variant="caption">未连接</Typography>
                   <Button 
                     size="small" 
                     color="inherit"
                     onClick={connect}
                     startIcon={<Sync />}
                   >
-                    Reconnect
+                    重连
                   </Button>
                 </>
               )}
@@ -136,7 +141,7 @@ export default function App() {
             {loading && tasks.length === 0 ? (
               <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 200 }}>
                 <CircularProgress />
-                <Typography sx={{ ml: 2 }}>Loading tasks...</Typography>
+                <Typography sx={{ ml: 2 }}>加载任务ing……</Typography>
               </Box>
             ) : tasks.length === 0 ? (
               <Box sx={{ 
@@ -147,19 +152,19 @@ export default function App() {
                 height: 300,
                 gap: 2 
               }}>
-                <Image sx={{ fontSize: 64, color: 'text.disabled' }} />
+                <Stamp0239 />
                 <Typography variant="h6" color="text.secondary">
-                  No download tasks
+                  没有下载任务
                 </Typography>
                 <Typography variant="body2" color="text.disabled">
-                  Click the + button to add a new download
+                  点击+按钮添加新的下载
                 </Typography>
                 <Button 
                   variant="contained" 
                   onClick={() => setAddTaskOpen(true)}
                   startIcon={<Download />}
                 >
-                  Add Download
+                  添加下载
                 </Button>
               </Box>
             ) : (

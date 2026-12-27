@@ -58,7 +58,7 @@ export default function AddTaskDialog({ open, onClose }) {
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="h6">Add Download Task</Typography>
+          <Typography variant="h6">添加下载任务</Typography>
           <IconButton onClick={handleClose} size="small">
             <CloseIcon />
           </IconButton>
@@ -75,30 +75,30 @@ export default function AddTaskDialog({ open, onClose }) {
           
           <TextField
             autoFocus
-            label="Download URI"
-            placeholder="https://example.com/file.zip or magnet:?xt=..."
+            label="下载链接"
+            placeholder="https://example.com/file.zip 或者 magnet:?xt=..."
             value={uri}
             onChange={(e) => setUri(e.target.value)}
             fullWidth
             multiline
             rows={3}
             disabled={loading}
-            helperText="Enter HTTP/HTTPS/FTP URL, magnet link, or torrent info hash"
+            helperText="输入 HTTP/HTTPS/FTP URL、磁力链接或种子信息哈希"
           />
           
           <TextField
-            label="Download Directory (optional)"
+            label="下载目录（可选）"
             placeholder="/path/to/download"
             value={dir}
             onChange={(e) => setDir(e.target.value)}
             fullWidth
             disabled={loading}
-            helperText="Leave empty for default download directory"
+            helperText="留空以使用默认下载目录"
           />
           
           <Alert severity="info">
             <Typography variant="body2">
-              <strong>Supported protocols:</strong> HTTP, HTTPS, FTP, SFTP, Magnet, Torrent
+              <strong>支持的协议：</strong> HTTP、HTTPS、FTP、SFTP、磁力链接、种子
             </Typography>
           </Alert>
         </Box>
@@ -106,14 +106,14 @@ export default function AddTaskDialog({ open, onClose }) {
       
       <DialogActions>
         <Button onClick={handleClose} disabled={loading}>
-          Cancel
+          取消
         </Button>
         <Button 
           onClick={handleSubmit} 
           variant="contained" 
           disabled={loading || !uri.trim()}
         >
-          {loading ? 'Adding...' : 'Add Task'}
+          {loading ? '正在添加' : '添加任务'}
         </Button>
       </DialogActions>
     </Dialog>

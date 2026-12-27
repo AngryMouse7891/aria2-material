@@ -20,32 +20,32 @@ export default function BottomToolbar() {
   const tools = [
     { 
       icon: <BoltIcon />, 
-      label: 'Quick Add',
+      label: '快速添加',
       onClick: () => setAddTaskOpen(true)
     },
     { 
       icon: <DescriptionIcon />, 
-      label: 'Logs',
+      label: '日志',
       onClick: () => {/* TODO: Show logs */}
     },
     { 
       icon: <SettingsIcon />, 
-      label: 'Settings',
+      label: '设置',
       onClick: () => {/* TODO: Show settings */}
     },
     { 
       icon: <ArrowDownwardIcon />, 
-      label: 'Downloads',
+      label: '下载',
       onClick: () => {/* Scroll to downloads */}
     },
     { 
       icon: <BoltSharpIcon />, 
-      label: 'Speed Test',
+      label: '测速',
       onClick: () => {/* TODO: Speed test */}
     },
     { 
       icon: <CheckCircleIcon />, 
-      label: `Clear Completed (${completedCount})`,
+      label: `清除已完成（${completedCount}个）`,
       onClick: () => setClearCompletedOpen(true),
       disabled: completedCount === 0
     },
@@ -71,7 +71,7 @@ export default function BottomToolbar() {
           ))}
           
           <Typography variant="caption" sx={{ ml: 'auto', opacity: 0.7 }}>
-            {tasks.length} tasks
+            {tasks.length}个任务
           </Typography>
         </Box>
       </Toolbar>
