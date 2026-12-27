@@ -1,7 +1,7 @@
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Download, Settings, Info, CloudOff, Sync } from '@mui/icons-material';
+import { Download, Settings, Info, CloudOff, Sync, Warning } from '@mui/icons-material';
 import { AppBar, Box, Toolbar, Typography, createTheme, ThemeProvider, List, ListItem, ListItemIcon, ListItemText, Divider, Avatar, Button, CircularProgress } from '@mui/material';
 import React, { useState, useEffect } from 'react';
 import DownloadTaskCard from './components/DownloadTaskCard';
@@ -125,8 +125,9 @@ export default function App() {
           <Box sx={{ p: 2, pb: 8 }}>
             {error && (
               <Box sx={{ mb: 2, p: 2, bgcolor: '#ffebee', borderRadius: 1, border: '1px solid #ef5350' }}>
+                <Warning />
                 <Typography color="error.main" variant="body2">
-                  ⚠️ {error}
+                  {error}
                 </Typography>
                 <Button 
                   size="small" 
