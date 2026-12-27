@@ -23,6 +23,9 @@ importers:
       '@mui/material':
         specifier: ^9.6.0
         version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      aria2:
+        specifier: ^5.0.0
+        version: 5.0.0
       lxgw-wenkai-webfont:
         specifier: ^1.7.0
         version: 1.7.0
@@ -697,6 +700,10 @@ packages:
     resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
+
+  aria2@5.0.0:
+    resolution: {integrity: sha512-jFGuo5GmvgOpQ4UnAknw9kMMFOQIPxmjKG3weQzn71lvmJXpfsFwzUsSyeih77PLTqE1+OHbgXqnZma/gW1QhA==}
+    engines: {node: '>= 22.0.0'}
 
   babel-plugin-macros@3.1.0:
     resolution: {integrity: sha512-Cg7TFGpIr01vOQNODXOOaGz2NpCU5gl8x1qJFbb6hbZxR7XrcE2vtbAsTAbJ7/xwJtUuJEw8K8Zr/AE0LHlesg==}
@@ -1768,6 +1775,8 @@ snapshots:
       vite: 8.4.6(@vitejs/devtools@0.9.2)
 
   acorn@8.19.2: {}
+
+  aria2@5.0.0: {}
 
   babel-plugin-macros@3.1.0:
     dependencies:

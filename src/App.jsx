@@ -1,30 +1,77 @@
-import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Download, Settings, Info } from '@mui/icons-material';
-import { AppBar, Box, Toolbar, Typography, createTheme, ThemeProvider, List, ListItem, ListItemIcon, ListItemText, Divider } from '@mui/material';
-import React, { useState } from 'react';
+import { Download, Settings, Info, PlayArrow, Image, CloudOff, Sync } from '@mui/icons-material';
+import { AppBar, Box, Toolbar, Typography, createTheme, ThemeProvider, List, ListItem, ListItemIcon, ListItemText, Divider, Avatar, Button, CircularProgress } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import DownloadTaskCard from './components/DownloadTaskCard';
+import ActionButtons from './ActionButtons';
+import BottomToolbar from './BottomToolbar';
+import AddTaskDialog from './components/AddTaskDialog';
+import { useAria2 } from './hooks/useAria2';
 import './App.css';
 
 const drawerWidth = 240;
 
 const theme = createTheme({
+  palette: {
+    success: {
+      main: '#689f38',
+      light: '#9ccc65',
+      dark: '#558b2f',
+    },
+    error: {
+      main: '#f44336',
+      light: '#ef5350',
+      dark: '#d32f2f',
+    },
+    warning: {
+      main: '#ff9800',
+      light: '#ffa726',
+      dark: '#f57c00',
+    },
+  },
   typography: {
     fontFamily: '"LXGW WenKai", sans-serif',
   },
 });
 
+// Mock data - 模拟下载任务
+const mockTasks = [
+  {
+    id: 1,
+    title: 'stamp0238.png',
+    progress: {
+      completed: '59.7k',
+      total: '80.0k',
+      percentage: 74.6,
+    },
+    speed: '0kB/s',
+    elapsed: '00:44',
+    remainingTime: '00:14',
+    status: 'downloading',
+  },
+];
+
 export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [addTaskOpen, setAddTaskOpen] = useState(false);
+  const { tasks, loading, error, connected, connect, loadTasks, addTask } = useAria2();
 
   const toggleDrawer = (open) => () => {
     setDrawerOpen(open);
   };
 
+  // 组件挂载时尝试连接 aria2
+  useEffect(() => {
+    connect().catch(err => {
+      console.warn('Could not connect to aria2:', err);
+    });
+  }, [connect]);
+
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ flexGrow: 1 }}>
+      <Box sx={{ flexGrow: 1, height: '100vh', display: 'flex', flexDirection: 'column' }}>
         <AppBar position="static">
           <Toolbar>
             <IconButton
@@ -40,8 +87,101 @@ export default function App() {
             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
               Material for Aria2
             </Typography>
+            
+            {/* Connection status indicator */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mr: 2 }}>
+              {connected ? (
+                <>
+                  <Sync fontSize="small" />
+                  <Typography variant="caption">Connected</Typography>
+                </>
+              ) : (
+                <>
+                  <CloudOff fontSize="small" />
+                  <Typography variant="caption">Disconnected</Typography>
+                  <Button 
+                    size="small" 
+                    color="inherit"
+                    onClick={connect}
+                    startIcon={<Sync />}
+                  >
+                    Reconnect
+                  </Button>
+                </>
+              )}
+            </Box>
+            
+            <Avatar sx={{ bgcolor: '#d32f2f', ml: 2 }}>👤</Avatar>
           </Toolbar>
         </AppBar>
+
+        <Box sx={{ flexGrow: 1, overflow: 'auto', position: 'relative' }}>
+          {/* Main content area */}
+          <Box sx={{ p: 2, pb: 8 }}>
+            {error && (
+              <Box sx={{ mb: 2, p: 2, bgcolor: '#ffebee', borderRadius: 1, border: '1px solid #ef5350' }}>
+                <Typography color="error.main" variant="body2">
+                  ⚠️ {error}
+                </Typography>
+                <Button 
+                  size="small" 
+                  onClick={loadTasks}
+                  sx={{ mt: 1 }}
+                >
+                  Retry
+                </Button>
+              </Box>
+            )}
+            
+            {loading && tasks.length === 0 ? (
+              <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 200 }}>
+                <CircularProgress />
+                <Typography sx={{ ml: 2 }}>Loading tasks...</Typography>
+              </Box>
+            ) : tasks.length === 0 ? (
+              <Box sx={{ 
+                display: 'flex', 
+                flexDirection: 'column',
+                justifyContent: 'center', 
+                alignItems: 'center', 
+                height: 300,
+                gap: 2 
+              }}>
+                <Image sx={{ fontSize: 64, color: 'text.disabled' }} />
+                <Typography variant="h6" color="text.secondary">
+                  No download tasks
+                </Typography>
+                <Typography variant="body2" color="text.disabled">
+                  Click the + button to add a new download
+                </Typography>
+                <Button 
+                  variant="contained" 
+                  onClick={() => setAddTaskOpen(true)}
+                  startIcon={<Download />}
+                >
+                  Add Download
+                </Button>
+              </Box>
+            ) : (
+              tasks.map((task) => (
+                <DownloadTaskCard key={task.gid} task={task} />
+              ))
+            )}
+          </Box>
+
+          {/* Bottom toolbar */}
+          <BottomToolbar />
+
+          {/* Action buttons */}
+          <ActionButtons />
+        </Box>
+
+        {/* Add task dialog */}
+        <AddTaskDialog 
+          open={addTaskOpen} 
+          onClose={() => setAddTaskOpen(false)} 
+        />
+
         <Drawer
           anchor="left"
           open={drawerOpen}

@@ -1,0 +1,90 @@
+// 测试 aria2 RPC 连接
+class Aria2RpcClient {
+  constructor(options = {}) {
+    this.host = options.host || 'localhost';
+    this.port = options.port || 6800;
+    this.secure = options.secure || false;
+    this.secret = options.secret || '';
+    this.path = options.path || '/jsonrpc';
+    this.idCounter = 0;
+  }
+
+  _getId() {
+    return `aria2-${Date.now()}-${++this.idCounter}`;
+  }
+
+  _buildRequest(method, params = []) {
+    const request = {
+      jsonrpc: '2.0',
+      id: this._getId(),
+      method: method,
+      params: params
+    };
+    
+    if (this.secret && params.length > 0) {
+      request.params = [`token:${this.secret}`, ...params];
+    }
+    
+    return request;
+  }
+
+  async _send(request) {
+    const protocol = this.secure ? 'https' : 'http';
+    const url = `${protocol}://${this.host}:${this.port}${this.path}`;
+    
+    console.log('Sending request to:', url);
+    console.log('Request body:', JSON.stringify(request, null, 2));
+    
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(request)
+    });
+
+    console.log('Response status:', response.status);
+    console.log('Response OK:', response.ok);
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Error response:', errorText);
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    console.log('Response data:', data);
+    
+    if (data.error) {
+      throw new Error(data.error.message || 'RPC Error');
+    }
+
+    return data.result;
+  }
+
+  async call(method, params = []) {
+    const request = this._buildRequest(method, params);
+    return this._send(request);
+  }
+}
+
+// 测试
+const client = new Aria2RpcClient();
+
+(async () => {
+  console.log('=== Testing aria2 RPC ===\n');
+  
+  try {
+    console.log('1. Testing getVersion...');
+    const version = await client.call('aria2.getVersion', []);
+    console.log('✓ Success:', version);
+    
+    console.log('\n2. Testing tellActive...');
+    const active = await client.call('aria2.tellActive', []);
+    console.log('✓ Success:', active);
+    
+  } catch (error) {
+    console.error('\n✗ Error:', error.message);
+    console.error(error);
+  }
+})();

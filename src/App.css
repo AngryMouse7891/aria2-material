@@ -1,20 +1,106 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'LXGW WenKai', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafafa;
+}
+
+/* Download card styles */
+.download-card {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease;
 
   &:hover {
-    border-color: var(--accent-border);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+}
+
+/* FAB button position */
+.fab-button {
+  position: fixed !important;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+
+/* Bottom toolbar */
+.bottom-toolbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #212121;
+  color: white;
+  padding: 8px 16px;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-start;
+  min-height: auto !important;
+}
+
+.bottom-toolbar .MuiIconButton-root {
+  color: white;
+  
+  &:hover {
+    background-color: rgba(255,255,255,0.1);
   }
+}
+
+/* Status indicators */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  
+  &.downloading {
+    background-color: #689f38;
+    animation: pulse 1.5s infinite;
+  }
+  
+  &.paused {
+    background-color: #ff9800;
+  }
+  
+  &.completed {
+    background-color: #4caf50;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Avatar styles */
+.MuiAvatar-root {
+  background-color: #d32f2f !important;
+}
+
+/* Progress bar customization */
+.MuiLinearProgress-root {
+  position: relative;
+}
+
+/* Toolbar customization */
+.MuiAppBar-root {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .hero {
