@@ -2,7 +2,8 @@
 
 > [!NOTE]
 > 该项目99%使用AI辅助。<br>
-> 该项目的名字来自于[Material for MkDocs](http://squidfunk.github.io/mkdocs-material/)。
+> 该项目的名字来自于[Material for MkDocs](http://squidfunk.github.io/mkdocs-material/)。<br>
+> 该项目因[binux/yaaw](https://github.com/binux/yaaw)而受启发
 
 基于 MUI (Material-UI) 实现的 Aria2 下载管理器 Web 界面。
 
