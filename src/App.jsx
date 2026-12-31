@@ -12,6 +12,7 @@ import { useAria2 } from './hooks/useAria2';
 import './App.css';
 import stamp0239 from './assets/stamp0239.png';
 import appicon from './assets/favicon.svg';
+import { Live2D } from 'live2d-react';
 
 const drawerWidth = 240;
 
@@ -226,6 +227,15 @@ export default function App() {
             </List>
           </Box>
         </Drawer>
+        <Live2D
+          modelJsonPath="/public/Resources/21miku_normal_3.0_f_t06.physics3.json"
+          coreScriptSrc="https://fastly.jsdelivr.net/gh/chendishen/react-live2d@HEAD/Core/live2dcubismcore.min.js"
+          style={{ width: 420, height: 420 }}
+          renderOptions={{
+            fitMode: 'height',
+            anchorY: 'bottom'
+          }}
+        />
       </Box>
     </ThemeProvider>
   );
